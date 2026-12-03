@@ -1,0 +1,43 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ministry-portal
+  labels:
+    app: ministry-portal
+spec:
+  replicas: {{ .Values.replicaCount }}
+  selector:
+    matchLabels:
+      app: ministry-portal
+  template:
+    metadata:
+      labels:
+        app: ministry-portal
+    spec:
+      containers:
+        - name: ministry-portal
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          ports:
+            - containerPort: {{ .Values.service.targetPort }}
+          env:
+            - name: BANNER_TEXT
+              value: {{ .Values.env.bannerText | quote }}
+            - name: RELEASE_VERSION
+              value: {{ .Values.env.releaseVersion | quote }}
+            - name: APP_PORT
+              value: {{ .Values.service.targetPort | quote }}
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: {{ .Values.service.targetPort }}
+            initialDelaySeconds: 3
+            periodSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: {{ .Values.service.targetPort }}
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          resources:
+            {{- toYaml .Values.resources | nindent 12 }}

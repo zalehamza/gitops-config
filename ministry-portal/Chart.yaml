@@ -1,0 +1,6 @@
+apiVersion: v2
+name: ministry-portal
+description: Helm chart for the Ministry Administrative Services Portal pilot
+type: application
+version: 0.1.0
+appVersion: "cr001-hardened"

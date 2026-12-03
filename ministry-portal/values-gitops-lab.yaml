@@ -1,0 +1,12 @@
+replicaCount: 2
+image:
+  repository: ministry-portal
+  tag: cr001-hardened
+  pullPolicy: Never
+service:
+  type: ClusterIP
+  port: 80
+  targetPort: 8000
+env:
+  bannerText: "Ministry Administrative Services Portal - Pilot (GitOps)"
+  releaseVersion: "cr001-hardened"
