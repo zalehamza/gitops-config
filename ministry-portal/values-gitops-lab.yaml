@@ -9,4 +9,4 @@ service:
   targetPort: 8000
 env:
   bannerText: "Ministry Administrative Services Portal - Pilot (GitOps)"
-  releaseVersion: "cr001-hardened"
+  releaseVersion: "cr001-hardened-build3"
