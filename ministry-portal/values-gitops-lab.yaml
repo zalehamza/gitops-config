@@ -1,12 +1,12 @@
 replicaCount: 2
 image:
-  repository: ministry-portal
-  tag: cr001-ea99772
-  pullPolicy: Never
+  repository: docker.io/zalehamza/ministry-portal
+  tag: "1.0.0"
+  pullPolicy: IfNotPresent
 service:
   type: ClusterIP
   port: 80
   targetPort: 8000
 env:
   bannerText: "Portail des Services Administratifs - Pilote (GitOps)"
-  releaseVersion: "cr001-ea99772"
+  releaseVersion: "1.0.0"
